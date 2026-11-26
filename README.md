@@ -11,6 +11,7 @@ Ein Lernprojekt, in dem ich eine kleine Unternehmensumgebung unter Hyper-V aufba
 - Bearbeitung von Vorfällen nach einem festen Ablauf (Playbook)
 - Vergleich einer Open-Source-Lösung mit einer kommerziellen XDR-Plattform
 - Ticketsystem Zammad: Alarme werden automatisch zu Tickets für die Bearbeitung im IT-Support
+- Netzwerk: segmentiertes Netz mit VLANs, Firewall (OPNsense) als Router, Firewall-Regeln und VPN; Routing & Switching in Cisco Packet Tracer
 
 ## Aufbau
 
@@ -36,9 +37,9 @@ Wazuh 4.14 läuft auf `wazuh01`. Der Windows-11-Client `client01` ist mit Agent 
 | 19.–20.11.2026 | Projektgerüst, `wazuh01` mit RHEL 10, Wazuh 4.14 installiert, Fehleranalyse dokumentiert | erledigt |
 | 20.–21.11.2026 | Windows-11-VM `client01`, Wazuh-Agent und Sysmon, Testszenarien T1–T3 | erledigt (21.11.) |
 | 24.–30.11.2026 | Ticketsystem Zammad aufsetzen und einrichten (Gruppen, SLAs, Textbausteine, Wissensdatenbank) | geplant |
-| 1.–7.12.2026 | Anbindung Wazuh → Zammad, Tests mit automatischer Ticketerstellung; Sophos XDR (30 Tage) starten | geplant |
-| 8.–11.12.2026 | Vergleich Wazuh/Sophos XDR, eigene Erkennungsregeln testen, Fazit | geplant |
-| 12.–18.12.2026 | Dokumentation abschließen: Architekturdiagramm, Ergebnisse, „Was ich gelernt habe“ | geplant |
+| 1.–7.12.2026 | Netzwerk: Firewall OPNsense, VLANs, Routing, Firewall-Regeln, WireGuard-VPN; Routing & Switching in Cisco Packet Tracer | geplant |
+| 8.–11.12.2026 | Anbindung Wazuh → Zammad, Tests mit automatischer Ticketerstellung; Sophos XDR (30 Tage) starten | geplant |
+| 12.–18.12.2026 | Vergleich Wazuh/Sophos XDR, Fazit; Dokumentation abschließen: Architekturdiagramm, Ergebnisse, „Was ich gelernt habe“ | geplant |
 
 ## Inhalt
 
@@ -61,6 +62,7 @@ Wazuh 4.14 läuft auf `wazuh01`. Der Windows-11-Client `client01` ist mit Agent 
 - [ ] 6. Sophos XDR 30 Tage testen ([docs/05-sophos-xdr.md](docs/05-sophos-xdr.md))
 - [ ] 7. Vergleich und Fazit ([docs/06-vergleich.md](docs/06-vergleich.md))
 - [ ] 8. Ticketsystem Zammad aufbauen und an Wazuh anbinden ([docs/07-ticketsystem.md](docs/07-ticketsystem.md))
+- [ ] 9. Netzwerk mit VLANs, Firewall, Routing und VPN ([docs/09-netzwerk.md](docs/09-netzwerk.md))
 
 ## Sicherheitshinweis
 
