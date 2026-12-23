@@ -20,7 +20,7 @@ flowchart LR
 | --- | --- |
 | Integrationsskript und Anleitung | vorbereitet, noch nicht im Betrieb getestet |
 | VM `zammad01` mit Ubuntu Server, feste IP 10.10.10.30, Internetzugang | erledigt (26.11.2026) |
-| SSH-Zugang vom Host | offen („Permission denied“ auf Port 22, Ursache vermutlich auf dem Host) |
+| SSH-Zugang vom Host | erneut zu testen; „Permission denied“ lag bei `wazuh01` am aktiven VPN auf dem Host, siehe [01-architektur.md](01-architektur.md) |
 | Docker und Zammad | offen |
 | Anbindung an Wazuh, Test mit T2 und T3 | offen |
 

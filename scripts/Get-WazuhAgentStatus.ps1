@@ -8,13 +8,13 @@
     Agenten, die nicht "active" sind, werden farbig hervorgehoben.
 
 .PARAMETER Server
-    Adresse des Wazuh-Servers, Standard 10.10.10.10.
+    Adresse des Wazuh-Servers, Standard 10.10.10.20.
 
 .PARAMETER CsvPath
     Optionaler Pfad für einen CSV-Export.
 
 .EXAMPLE
-    .\Get-WazuhAgentStatus.ps1 -Server 10.10.10.10 -CsvPath .\agenten.csv
+    .\Get-WazuhAgentStatus.ps1 -Server 10.10.10.20 -CsvPath .\agenten.csv
 
 .NOTES
     Benötigt PowerShell 7 (wegen -SkipCertificateCheck für das selbstsignierte
@@ -23,7 +23,7 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$Server = "10.10.10.10",
+    [string]$Server = "10.10.10.20",
     [int]$Port = 55000,
     [string]$CsvPath
 )

@@ -12,7 +12,7 @@ Abgedeckte Themen: LAN, WAN, WLAN, VPN, Firewall, Switches und Router, Netzwerka
 flowchart LR
     I((Internet)) --- H[Host NBY1Y7<br/>LabNat]
     H --- S1[LabSwitch<br/>10.10.10.0/24<br/>Server-Netz]
-    S1 --- W[wazuh01<br/>10.10.10.10]
+    S1 --- W[wazuh01<br/>10.10.10.20]
     S1 --- Z[zammad01<br/>10.10.10.20]
     S1 ---|WAN 10.10.10.254| F[fw01<br/>OPNsense]
     F ---|Trunk 802.1Q| S2[LabSegmente<br/>privater Switch]
@@ -63,7 +63,7 @@ sudo nmcli connection up eth0
 ip route
 ```
 
-- Den Wazuh-Agenten auf `client01` auf 10.10.10.10 belassen; die Verbindung läuft jetzt über die Firewall.
+- Den Wazuh-Agenten auf `client01` auf 10.10.10.20 belassen; die Verbindung läuft jetzt über die Firewall.
 
 ## Schritt 4: Firewall-Regeln
 

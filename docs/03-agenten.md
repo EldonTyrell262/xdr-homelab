@@ -2,7 +2,7 @@
 
 ## Wazuh-Agent auf Windows 11
 
-Den passenden Installationsbefehl erzeugt das Dashboard selbst: **Agents management → Summary → Deploy new agent**. Dort Windows wählen, als Serveradresse die IP von `wazuh01` eintragen (im Labor seit 21.11.2026 `10.10.10.10`, vorher `172.17.71.77`) und den angezeigten PowerShell-Befehl auf `client01` als Administrator ausführen. So stimmt die Agentenversion immer mit dem Server überein.
+Den passenden Installationsbefehl erzeugt das Dashboard selbst: **Agents management → Summary → Deploy new agent**. Dort Windows wählen, als Serveradresse die IP von `wazuh01` eintragen (im Labor seit 23.12.2026 `10.10.10.20`, ab 21.11.2026 `10.10.10.10`, vorher `172.17.71.77`) und den angezeigten PowerShell-Befehl auf `client01` als Administrator ausführen. So stimmt die Agentenversion immer mit dem Server überein.
 
 Danach den Dienst starten:
 

@@ -11,8 +11,8 @@ Eine kleine, abgeschottete Umgebung, in der Agenten Ereignisse an einen zentrale
 | Hyper-V-Switch | `LabSwitch`, intern |
 | Netz | 10.10.10.0/24 |
 | Gateway (Host, NAT) | 10.10.10.1 |
-| `wazuh01` | 10.10.10.10 |
-| `DC01` | 10.10.10.10 – **Konflikt mit `wazuh01`**, siehe Notiz vom 23.12.2026 |
+| `wazuh01` | 10.10.10.20 (bis 23.12.2026: 10.10.10.10) |
+| `DC01` | 10.10.10.10 |
 | `zammad01` | 10.10.10.30 |
 | `client01` | 10.10.10.50 |
 
@@ -91,8 +91,29 @@ New-NetIPAddress -IPAddress 10.10.10.1 -PrefixLength 24 -InterfaceAlias "vEthern
 - Auf `wazuh01` geprüft, dass `firewalld` (Zone `public`) `ssh` und die Ports 443, 1514, 1515 und 55000/TCP erlaubt (`sudo firewall-cmd --list-all`).
 - Ergebnis: SSH vom Host auf `wazuh01` funktioniert, `wazuh01` erreicht das Internet über `LabNat`. Dass `ping 10.10.10.50` von `wazuh01` aus scheitert, ist erwartet: Die Windows-Firewall auf `client01` blockt eingehende Pings. Der Agent baut die Verbindung selbst zum Server auf.
 
-**23.12.2026 – Offen: doppelte IP-Adresse 10.10.10.10**
+**23.12.2026 – Behoben: doppelte IP-Adresse 10.10.10.10**
 
-Beim Aufbau der Domäne am 12.12.2026 bekam `DC01` die Adresse 10.10.10.10, die laut Dokumentation bereits `wazuh01` gehört. Laufen beide VMs gleichzeitig, sind Ausfälle bei DNS, Anmeldung und Agentenverbindung zu erwarten.
+- Problem: Beim Aufbau der Domäne am 12.12.2026 bekam `DC01` die Adresse 10.10.10.10, die bereits `wazuh01` gehörte. Aufgefallen ist das beim Abgleich der Dokumentation.
+- Entscheidung: `wazuh01` zieht um, weil an der Adresse des Domänencontrollers DNS, DHCP und WDS hängen.
+- Umsetzung auf `wazuh01`, bei ausgeschaltetem `DC01`:
 
-Geplante Lösung: `wazuh01` auf 10.10.10.20 umstellen und die Serveradresse im Wazuh-Agent von `client01` anpassen. Die Adresse des Domänencontrollers bleibt, weil DNS, DHCP und WDS daran hängen. Bis dahin nur eine der beiden VMs starten.
+```bash
+sudo nmcli con mod eth0 ipv4.addresses 10.10.10.20/24   # speichert nur
+sudo nmcli con up eth0                                  # wendet an, die SSH-Sitzung bricht ab
+```
+
+- Umsetzung auf `client01`: Serveradresse in `ossec.conf` geändert, Dienst `WazuhSvc` neu gestartet.
+- Test: `wazuh-indexer`, `wazuh-manager` und `wazuh-dashboard` aktiv; Port 1514 von `client01` erreichbar; `lab.local` wird auf 10.10.10.10 aufgelöst; `nltest /sc_verify:lab.local` meldet `NERR_Success`, während beide Server laufen.
+- Lehre: Adressen vor der Vergabe mit dem IP-Plan oben abgleichen. Ein Ping genügt nicht, wenn die andere VM ausgeschaltet ist.
+
+**23.12.2026 – Fehlersuche: `wazuh01` hält beim Start an**
+
+- Problem: Hyper-V zeigte „Angehalten“ und „kritische E/A-Fehler für den/die Datenträger“.
+- Ursache: Laufwerk D: auf dem Host war voll, unter anderem durch neue VMs. Hyper-V hält eine VM an, wenn deren virtuelle Festplatte nicht mehr wachsen kann.
+- Lösung: VM angehalten gelassen, auf dem Host Platz geschaffen, danach lief `wazuh01` ohne erkennbaren Schaden weiter.
+- Lehre: Freien Speicher auf dem Host überwachen und nicht mehr benötigte Prüfpunkte zeitnah entfernen.
+
+**23.12.2026 – Fehlersuche: SSH vom Host „Permission denied“**
+
+- Problem: Die SSH-Verbindung zu `wazuh01` scheiterte trotz richtiger Adresse.
+- Ursache: Das VPN auf dem Host war aktiv. Nach dem Trennen funktionierte SSH sofort.
