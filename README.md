@@ -1,8 +1,10 @@
 # XDR-Home-Lab: Endpoint-Sicherheit mit Wazuh und Sophos XDR
 
-Ein Lernprojekt, in dem ich eine kleine Unternehmensumgebung unter Hyper-V aufbaue und mit zwei XDR-Lösungen absichere: dauerhaft mit **Wazuh** (Open Source) und für 30 Tage mit **Sophos XDR** (Testversion). Ziel ist, Sicherheitsvorfälle zu erkennen, zu analysieren und nachvollziehbar zu bearbeiten.
+Ein Lernprojekt, in dem ich eine kleine Unternehmensumgebung unter Hyper-V aufbaue und mit zwei XDR-Lösungen absichere: dauerhaft mit **Wazuh** (Open Source) und später für 30 Tage mit **Sophos XDR** (Testversion, geplant). Ziel ist, Sicherheitsvorfälle zu erkennen, zu analysieren und nachvollziehbar zu bearbeiten.
 
-## Was dieses Projekt zeigt
+## Was dieses Projekt zeigen soll
+
+Was davon bereits umgesetzt ist, steht unter [Stand](#stand) und [Fortschritt](#fortschritt).
 
 - Aufbau einer XDR/SIEM-Plattform und Verteilung von Agenten auf Windows und Linux
 - Erkennung typischer Angriffsmuster mit harmlosen, reproduzierbaren Testszenarien
@@ -19,10 +21,10 @@ Ein Lernprojekt, in dem ich eine kleine Unternehmensumgebung unter Hyper-V aufba
 | --- | --- | --- | --- |
 | `wazuh01` | Red Hat Enterprise Linux 10 | 4 vCPU, 8 GB RAM | Wazuh-Server, Indexer, Dashboard (Wazuh 4.14) |
 | `client01` | Windows 11 Pro Education | 2 vCPU, 4 GB RAM, 64 GB | Arbeitsplatz mit Wazuh-Agent, Sysmon, später Sophos-Agent |
-| `zammad01` | Ubuntu Server 24.04 | 2 vCPU, 6 GB RAM, 40 GB | Ticketsystem Zammad |
-| `srv01` (optional) | Windows Server 2022 | 2 vCPU, 4 GB RAM, 60 GB | Domänencontroller für realistische Anmeldeereignisse |
+| `zammad01` | Ubuntu Server 26.04 | 2 vCPU, 6 GB RAM, 40 GB | Ticketsystem Zammad (in Vorbereitung) |
+| `DC01` | Windows Server 2025 | 2 vCPU, bis 4 GB RAM, 60 GB | Domänencontroller `lab.local`, siehe [m365-intune-lab](https://github.com/EldonTyrell262/m365-intune-lab/blob/main/docs/06-domaene-und-gpo-softwareverteilung.md); noch ohne Wazuh-Agent |
 
-Aktuell hängen die VMs am Hyper-V-Standardswitch (*Default Switch*); ein eigener interner Switch mit NAT ist geplant. Details: [docs/01-architektur.md](docs/01-architektur.md)
+Die VMs hängen am internen Switch `LabSwitch` (10.10.10.0/24) mit NAT über den Host. Details: [docs/01-architektur.md](docs/01-architektur.md)
 
 ## Stand
 
@@ -32,14 +34,17 @@ Wazuh 4.14 läuft auf `wazuh01`. Der Windows-11-Client `client01` ist mit Agent 
 
 ## Zeitplan
 
+Stand: 23.12.2026. Der ursprüngliche Plan bis 18.12.2026 wurde zugunsten von Domäne, PXE und Intune verschoben.
+
 | Zeitraum | Ziel | Status |
 | --- | --- | --- |
 | 19.–20.11.2026 | Projektgerüst, `wazuh01` mit RHEL 10, Wazuh 4.14 installiert, Fehleranalyse dokumentiert | erledigt |
 | 20.–21.11.2026 | Windows-11-VM `client01`, Wazuh-Agent und Sysmon, Testszenarien T1–T3 | erledigt (21.11.) |
-| 24.–30.11.2026 | Ticketsystem Zammad aufsetzen und einrichten (Gruppen, SLAs, Textbausteine, Wissensdatenbank) | geplant |
-| 1.–7.12.2026 | Netzwerk: Firewall OPNsense, VLANs, Routing, Firewall-Regeln, WireGuard-VPN; Routing & Switching in Cisco Packet Tracer | geplant |
-| 8.–11.12.2026 | Anbindung Wazuh → Zammad, Tests mit automatischer Ticketerstellung; Sophos XDR (30 Tage) starten | geplant |
-| 12.–18.12.2026 | Vergleich Wazuh/Sophos XDR, Fazit; Dokumentation abschließen: Architekturdiagramm, Ergebnisse, „Was ich gelernt habe“ | geplant |
+| ab 26.11.2026 | Ticketsystem Zammad: VM `zammad01` mit Ubuntu Server angelegt; Installation und Einrichtung (Gruppen, SLAs, Textbausteine, Wissensdatenbank) offen | in Arbeit |
+| 12./13.12.2026 | Windows-Domäne `lab.local` mit `DC01`, `client01` aufgenommen (dokumentiert in [m365-intune-lab](https://github.com/EldonTyrell262/m365-intune-lab)) | erledigt |
+| 2027 | Netzwerk: Firewall OPNsense, VLANs, Routing, Firewall-Regeln, WireGuard-VPN; Routing & Switching in Cisco Packet Tracer | geplant (verschoben) |
+| 2027 | Anbindung Wazuh → Zammad, Tests mit automatischer Ticketerstellung; Sophos XDR (30 Tage) starten | geplant (verschoben) |
+| 2027 | Vergleich Wazuh/Sophos XDR, Fazit; Dokumentation abschließen: Architekturdiagramm, Ergebnisse, „Was ich gelernt habe“ | geplant (verschoben) |
 
 ## Inhalt
 
@@ -61,7 +66,7 @@ Wazuh 4.14 läuft auf `wazuh01`. Der Windows-11-Client `client01` ist mit Agent 
 - [ ] 5. Eigene Regeln testen ([rules/local_rules.xml](rules/local_rules.xml))
 - [ ] 6. Sophos XDR 30 Tage testen ([docs/05-sophos-xdr.md](docs/05-sophos-xdr.md))
 - [ ] 7. Vergleich und Fazit ([docs/06-vergleich.md](docs/06-vergleich.md))
-- [ ] 8. Ticketsystem Zammad aufbauen und an Wazuh anbinden ([docs/07-ticketsystem.md](docs/07-ticketsystem.md))
+- [ ] 8. Ticketsystem Zammad aufbauen und an Wazuh anbinden ([docs/07-ticketsystem.md](docs/07-ticketsystem.md)) – VM und Skript vorbereitet, Installation und Test offen
 - [ ] 9. Netzwerk mit VLANs, Firewall, Routing und VPN ([docs/09-netzwerk.md](docs/09-netzwerk.md))
 
 ## Sicherheitshinweis

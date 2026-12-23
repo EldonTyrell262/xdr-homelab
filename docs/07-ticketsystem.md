@@ -14,11 +14,23 @@ flowchart LR
     Z --> G3[Gruppe IT-Sicherheit]
 ```
 
+## Stand (23.12.2026)
+
+| Schritt | Status |
+| --- | --- |
+| Integrationsskript und Anleitung | vorbereitet, noch nicht im Betrieb getestet |
+| VM `zammad01` mit Ubuntu Server, feste IP 10.10.10.30, Internetzugang | erledigt (26.11.2026) |
+| SSH-Zugang vom Host | offen („Permission denied“ auf Port 22, Ursache vermutlich auf dem Host) |
+| Docker und Zammad | offen |
+| Anbindung an Wazuh, Test mit T2 und T3 | offen |
+
+Die folgenden Abschnitte sind die Anleitung für die noch offenen Schritte.
+
 ## VM
 
 | VM | System | Ressourcen | Rolle |
 | --- | --- | --- | --- |
-| `zammad01` | Ubuntu Server 24.04 | 2 vCPU, 6 GB RAM, 40 GB | Zammad (Docker Compose) |
+| `zammad01` | Ubuntu Server 26.04 | 2 vCPU, 6 GB RAM, 40 GB | Zammad (Docker Compose) |
 
 Zammad bringt eine eigene Suche (Elasticsearch) mit und braucht deshalb etwas mehr Arbeitsspeicher.
 

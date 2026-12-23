@@ -12,7 +12,8 @@ Eine kleine, abgeschottete Umgebung, in der Agenten Ereignisse an einen zentrale
 | Netz | 10.10.10.0/24 |
 | Gateway (Host, NAT) | 10.10.10.1 |
 | `wazuh01` | 10.10.10.10 |
-| `srv01` | 10.10.10.20 |
+| `DC01` | 10.10.10.10 – **Konflikt mit `wazuh01`**, siehe Notiz vom 23.12.2026 |
+| `zammad01` | 10.10.10.30 |
 | `client01` | 10.10.10.50 |
 
 ## Switch und NAT anlegen (PowerShell als Administrator auf dem Host)
@@ -29,9 +30,9 @@ Die VMs bekommen feste IP-Adressen mit Gateway 10.10.10.1. Über NAT erreichen s
 ## Datenfluss
 
 ```
-client01 / srv01  --(Agent, TCP 1514/1515)-->  wazuh01  --(HTTPS 443)-->  Browser auf dem Host
-                                                  |
-                                          Wazuh-API (TCP 55000)  <--  PowerShell-Bericht
+client01  --(Agent, TCP 1514/1515)-->  wazuh01  --(HTTPS 443)-->  Browser auf dem Host
+                                          |
+                                  Wazuh-API (TCP 55000)  <--  PowerShell-Bericht
 ```
 
 | Port | Zweck |
@@ -89,3 +90,9 @@ New-NetIPAddress -IPAddress 10.10.10.1 -PrefixLength 24 -InterfaceAlias "vEthern
 
 - Auf `wazuh01` geprüft, dass `firewalld` (Zone `public`) `ssh` und die Ports 443, 1514, 1515 und 55000/TCP erlaubt (`sudo firewall-cmd --list-all`).
 - Ergebnis: SSH vom Host auf `wazuh01` funktioniert, `wazuh01` erreicht das Internet über `LabNat`. Dass `ping 10.10.10.50` von `wazuh01` aus scheitert, ist erwartet: Die Windows-Firewall auf `client01` blockt eingehende Pings. Der Agent baut die Verbindung selbst zum Server auf.
+
+**23.12.2026 – Offen: doppelte IP-Adresse 10.10.10.10**
+
+Beim Aufbau der Domäne am 12.12.2026 bekam `DC01` die Adresse 10.10.10.10, die laut Dokumentation bereits `wazuh01` gehört. Laufen beide VMs gleichzeitig, sind Ausfälle bei DNS, Anmeldung und Agentenverbindung zu erwarten.
+
+Geplante Lösung: `wazuh01` auf 10.10.10.20 umstellen und die Serveradresse im Wazuh-Agent von `client01` anpassen. Die Adresse des Domänencontrollers bleibt, weil DNS, DHCP und WDS daran hängen. Bis dahin nur eine der beiden VMs starten.

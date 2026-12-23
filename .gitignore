@@ -13,3 +13,6 @@ wazuh-passwords.txt
 # Systemdateien
 .DS_Store
 Thumbs.db
+
+# Python-Zwischendateien
+__pycache__/
