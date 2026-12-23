@@ -21,7 +21,7 @@ Was davon bereits umgesetzt ist, steht unter [Stand](#stand) und [Fortschritt](#
 | --- | --- | --- | --- |
 | `wazuh01` | Red Hat Enterprise Linux 10 | 4 vCPU, 8 GB RAM | Wazuh-Server, Indexer, Dashboard (Wazuh 4.14) |
 | `client01` | Windows 11 Pro Education | 2 vCPU, 4 GB RAM, 64 GB | Arbeitsplatz mit Wazuh-Agent, Sysmon, später Sophos-Agent |
-| `zammad01` | Ubuntu Server 26.04 | 2 vCPU, 6 GB RAM, 40 GB | Ticketsystem Zammad (in Vorbereitung) |
+| `zammad01` | Ubuntu Server 26.04 | 2 vCPU, 6 GB RAM, 40 GB | Ticketsystem Zammad 7.3 |
 | `DC01` | Windows Server 2025 | 2 vCPU, bis 4 GB RAM, 60 GB | Domänencontroller `lab.local`, siehe [m365-intune-lab](https://github.com/EldonTyrell262/m365-intune-lab/blob/main/docs/06-domaene-und-gpo-softwareverteilung.md); noch ohne Wazuh-Agent |
 
 Die VMs hängen am internen Switch `LabSwitch` (10.10.10.0/24) mit NAT über den Host. Details: [docs/01-architektur.md](docs/01-architektur.md)
@@ -40,10 +40,10 @@ Stand: 23.12.2026. Der ursprüngliche Plan bis 18.12.2026 wurde zugunsten von Do
 | --- | --- | --- |
 | 19.–20.11.2026 | Projektgerüst, `wazuh01` mit RHEL 10, Wazuh 4.14 installiert, Fehleranalyse dokumentiert | erledigt |
 | 20.–21.11.2026 | Windows-11-VM `client01`, Wazuh-Agent und Sysmon, Testszenarien T1–T3 | erledigt (21.11.) |
-| ab 26.11.2026 | Ticketsystem Zammad: VM `zammad01` mit Ubuntu Server angelegt; Installation und Einrichtung (Gruppen, SLAs, Textbausteine, Wissensdatenbank) offen | in Arbeit |
+| ab 26.11.2026 | Ticketsystem Zammad mit Docker Compose installiert und an Wazuh angebunden: automatische Tickets ab Alarmstufe 10 | erledigt |
 | 12./13.12.2026 | Windows-Domäne `lab.local` mit `DC01`, `client01` aufgenommen (dokumentiert in [m365-intune-lab](https://github.com/EldonTyrell262/m365-intune-lab)) | erledigt |
 | 2027 | Netzwerk: Firewall OPNsense, VLANs, Routing, Firewall-Regeln, WireGuard-VPN; Routing & Switching in Cisco Packet Tracer | geplant (verschoben) |
-| 2027 | Anbindung Wazuh → Zammad, Tests mit automatischer Ticketerstellung; Sophos XDR (30 Tage) starten | geplant (verschoben) |
+| 2027 | Zammad ausbauen (Gruppen, SLAs, Textbausteine, Wissensdatenbank); Sophos XDR (30 Tage) starten | geplant (verschoben) |
 | 2027 | Vergleich Wazuh/Sophos XDR, Fazit; Dokumentation abschließen: Architekturdiagramm, Ergebnisse, „Was ich gelernt habe“ | geplant (verschoben) |
 
 ## Inhalt
@@ -66,7 +66,7 @@ Stand: 23.12.2026. Der ursprüngliche Plan bis 18.12.2026 wurde zugunsten von Do
 - [ ] 5. Eigene Regeln testen ([rules/local_rules.xml](rules/local_rules.xml))
 - [ ] 6. Sophos XDR 30 Tage testen ([docs/05-sophos-xdr.md](docs/05-sophos-xdr.md))
 - [ ] 7. Vergleich und Fazit ([docs/06-vergleich.md](docs/06-vergleich.md))
-- [ ] 8. Ticketsystem Zammad aufbauen und an Wazuh anbinden ([docs/07-ticketsystem.md](docs/07-ticketsystem.md)) – VM und Skript vorbereitet, Installation und Test offen
+- [x] 8. Ticketsystem Zammad aufbauen und an Wazuh anbinden ([docs/07-ticketsystem.md](docs/07-ticketsystem.md))
 - [ ] 9. Netzwerk mit VLANs, Firewall, Routing und VPN ([docs/09-netzwerk.md](docs/09-netzwerk.md))
 
 ## Sicherheitshinweis

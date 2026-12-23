@@ -14,17 +14,14 @@ flowchart LR
     Z --> G3[Gruppe IT-Sicherheit]
 ```
 
-## Stand (23.12.2026)
+## Stand (24.12.2026)
 
 | Schritt | Status |
 | --- | --- |
-| Integrationsskript und Anleitung | vorbereitet, noch nicht im Betrieb getestet |
-| VM `zammad01` mit Ubuntu Server, feste IP 10.10.10.30, Internetzugang | erledigt (26.11.2026) |
-| SSH-Zugang vom Host | erneut zu testen; „Permission denied“ lag bei `wazuh01` am aktiven VPN auf dem Host, siehe [01-architektur.md](01-architektur.md) |
-| Docker und Zammad | offen |
-| Anbindung an Wazuh, Test mit T2 und T3 | offen |
-
-Die folgenden Abschnitte sind die Anleitung für die noch offenen Schritte.
+| VM `zammad01` mit Ubuntu Server, feste IP 10.10.10.30 | erledigt |
+| Zammad 7.3.0 mit Docker Compose | erledigt, alle Dienste laufen |
+| Integrationsskript auf `wazuh01`, Tickets ab Alarmstufe 10 | erledigt |
+| Automatische Tickets | nachgewiesen, siehe [Ergebnis](#ergebnis) |
 
 ## VM
 
@@ -115,6 +112,17 @@ Testszenario T2 (fehlgeschlagene Anmeldungen) aus [04-testszenarien.md](04-tests
 | T2 | offen | offen | |
 | T3 | offen | offen | |
 
+## Ergebnis
+
+Auszug aus `/var/ossec/logs/integrations.log` auf `wazuh01`:
+
+```
+2026-12-24 00:06:07 custom-zammad: Ticket angelegt: #57019 – [Wazuh 15] Executable file dropped in folder commonly used by malware – client01
+2026-12-24 00:06:08 custom-zammad: Ticket angelegt: #57020 – [Wazuh 14] Powershell script used "Invoke-command" cmdlet to execute code on remote computer – client01
+```
+
 ## Notizen
 
 _Hier eigene Beobachtungen, Probleme und Lösungen festhalten._
+
+- **Alarme bei ausgeschaltetem Ticketsystem:** Am 23.12.2026 um 23:50 Uhr war `zammad01` nicht gestartet. Das Protokoll zeigt „No route to host“, für diese Alarme meldet es kein Ticket. In Wazuh bleiben sie sichtbar. Für einen echten Betrieb bräuchte das Skript eine Wiederholung.
