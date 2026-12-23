@@ -121,6 +121,14 @@ Auszug aus `/var/ossec/logs/integrations.log` auf `wazuh01`:
 2026-12-24 00:06:08 custom-zammad: Ticket angelegt: #57020 – [Wazuh 14] Powershell script used "Invoke-command" cmdlet to execute code on remote computer – client01
 ```
 
+## Beispiel: Vom Alarm zur Regel (24.12.2026)
+
+1. **Alarm:** Wazuh meldet auf `client01` Regel 92213, Stufe 15: „Executable file dropped in folder commonly used by malware“. Zammad legt automatisch Ticket #57019 an.
+2. **Prüfung:** Die Datei hieß `__PSScriptPolicyTest_….ps1` und lag im Temp-Ordner des Benutzers. PowerShell legt solche Dateien beim Start kurz an, um die Ausführungsrichtlinie zu testen, und löscht sie wieder. Bei der Prüfung war sie nicht mehr vorhanden.
+3. **Bewertung:** Fehlalarm.
+4. **Maßnahme:** eigene Regel 100120 in [rules/local_rules.xml](../rules/local_rules.xml). Sie senkt die Stufe auf 3, aber nur, wenn Programmpfad **und** Dateiname passen. Das Ereignis bleibt in Wazuh sichtbar, liegt aber unter der Ticketschwelle von 10.
+5. **Test:** Nach einem neuen PowerShell-Start meldet Wazuh Regel 100120 mit Stufe 3 statt 92213 mit Stufe 15.
+
 ## Notizen
 
 _Hier eigene Beobachtungen, Probleme und Lösungen festhalten._

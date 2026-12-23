@@ -47,3 +47,16 @@
   </rule>
 
 </group>
+
+<group name="local,windows,sysmon,false_positive,">
+
+  <!-- PowerShell testet beim Start die Ausführungsrichtlinie (harmlos).
+       Nur wenn Programm UND Dateiname passen, sinkt die Stufe von 15 auf 3. -->
+  <rule id="100120" level="3">
+    <if_sid>92213</if_sid>
+    <field name="win.eventdata.image" type="pcre2">(?i)^c:\\+windows\\+system32\\+windowspowershell\\+v1\.0\\+powershell\.exe$</field>
+    <field name="win.eventdata.targetFilename" type="pcre2">(?i)\\+temp\\+__PSScriptPolicyTest_[a-z0-9]+\.[a-z0-9]+\.ps1$</field>
+    <description>PowerShell-Richtlinientest im Temp-Ordner (bekanntes Verhalten)</description>
+  </rule>
+
+</group>
