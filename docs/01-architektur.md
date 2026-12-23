@@ -111,6 +111,7 @@ sudo nmcli con up eth0                                  # wendet an, die SSH-Sit
 - Problem: Hyper-V zeigte „Angehalten“ und „kritische E/A-Fehler für den/die Datenträger“.
 - Ursache: Laufwerk D: auf dem Host war voll, unter anderem durch neue VMs. Hyper-V hält eine VM an, wenn deren virtuelle Festplatte nicht mehr wachsen kann.
 - Lösung: VM angehalten gelassen, auf dem Host Platz geschaffen, danach lief `wazuh01` ohne erkennbaren Schaden weiter.
+- Aufgeräumt: überflüssige Prüfpunkte über Hyper-V entfernt (nie `.avhdx`-Dateien von Hand löschen, sie gehören zur Prüfpunktkette). Beim Zusammenführen braucht Hyper-V vorübergehend freien Platz.
 - Lehre: Freien Speicher auf dem Host überwachen und nicht mehr benötigte Prüfpunkte zeitnah entfernen.
 
 **23.12.2026 – Fehlersuche: SSH vom Host „Permission denied“**

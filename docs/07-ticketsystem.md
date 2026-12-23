@@ -134,3 +134,10 @@ Auszug aus `/var/ossec/logs/integrations.log` auf `wazuh01`:
 _Hier eigene Beobachtungen, Probleme und Lösungen festhalten._
 
 - **Alarme bei ausgeschaltetem Ticketsystem:** Am 23.12.2026 um 23:50 Uhr war `zammad01` nicht gestartet. Das Protokoll zeigt „No route to host“, für diese Alarme meldet es kein Ticket. In Wazuh bleiben sie sichtbar. Für einen echten Betrieb bräuchte das Skript eine Wiederholung.
+- **Platte fast voll:** Am 24.12.2026 waren auf `zammad01` nur noch 1,4 GB frei (93 % belegt), obwohl die virtuelle Platte 40 GB groß ist. Der Ubuntu-Installer hatte nur etwa die Hälfte davon zugeteilt. Erweiterung im laufenden Betrieb, danach 19 GB frei:
+
+```bash
+sudo vgs                                                             # freien Platz unter VFree prüfen
+sudo lvextend -l +100%FREE -r /dev/mapper/ubuntu--vg-ubuntu--lv      # Volume und Dateisystem vergrößern
+df -h /
+```
